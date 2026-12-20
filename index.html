@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#1d5fd1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Italienisch Trainer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vokabeltrainer Italienisch</title>
+<meta name="claude:search" content="Vokabeltrainer für Italienisch mit 907 Wörtern und deutschen Übersetzungen. Man wählt Abschnitte der Vokabelliste aus und übt gemischt mit Karteikarten, Multiple Choice und Eintippen, in beide Richtungen. Helles, übersichtliches Quiz-Design für Smartphone und Computer, ähnlich wie Duolingo-Wortlisten oder Karteikarten-Apps.">
+<style>
+:root{--bg:#f1f5fb;--card:#fff;--ink:#1d2433;--muted:#5b6676;--line:#dbe2ec;--primary:#1d5fd1;--pd:#14439a;--right:#2e7d32;--rl:#dff3e0;--wrong:#c62828;--wl:#fde3e3;--soft:#e8f0fe;--shadow:0 6px 24px rgba(20,40,80,.10);--font:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12161f;--card:#1c2230;--ink:#e8ecf4;--muted:#9aa6bb;--line:#323b4f;--primary:#5b95f0;--pd:#a9c6ff;--right:#6fcf75;--rl:#1d3a21;--wrong:#ff8a80;--wl:#472022;--soft:#26324d;--shadow:0 6px 24px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12161f;--card:#1c2230;--ink:#e8ecf4;--muted:#9aa6bb;--line:#323b4f;--primary:#5b95f0;--pd:#a9c6ff;--right:#6fcf75;--rl:#1d3a21;--wrong:#ff8a80;--wl:#472022;--soft:#26324d;--shadow:0 6px 24px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5;font-size:17px;min-height:100%}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 70px}
+header{text-align:center;padding:14px 0 12px}
+h1{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:800}
+header p{color:var(--muted);font-size:.95rem;margin-top:4px}
+[hidden]{display:none!important}
+.box{background:var(--card);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.btn{border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;border-radius:99px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn.pri{background:var(--primary);color:#fff;border-color:transparent;box-shadow:0 4px 16px rgba(29,95,209,.3)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.sec:focus-visible,.opt:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.sec{text-align:left;font:inherit;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;min-height:64px}
+.sec b{display:block}.sec span{color:var(--muted);font-size:.85rem}
+.sec[aria-pressed="true"]{border-color:var(--primary);background:var(--soft)}
+.sec[aria-pressed="true"] b::before{content:"✓ ";color:var(--primary)}
+select{font:inherit;font-weight:700;padding:9px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.bar{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:50px;padding:10px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.track{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#42a5f5,var(--primary));transition:width .4s}
+.badge{display:inline-block;background:#78909c;color:#fff;font-size:.72rem;font-weight:800;padding:3px 11px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+.q{font-size:clamp(1.4rem,5vw,1.9rem);font-weight:800;margin-bottom:6px}
+.hint{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.opt.ok{background:var(--rl);border-color:var(--right)}.opt.no{background:var(--wl);border-color:var(--wrong)}
+.opt:disabled{cursor:default;color:var(--ink)}
+input[type=text]{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:11px 14px;font:inherit;font-weight:700;width:100%;max-width:340px;margin-right:8px}
+input.ok{border-color:var(--right);background:var(--rl)}input.no{border-color:var(--wrong);background:var(--wl)}
+.fb{margin-top:14px;padding:12px 16px;border-radius:12px;font-weight:600}
+.fb.ok{background:var(--rl);color:var(--right)}.fb.no{background:var(--wl);color:var(--wrong)}
+.ans{font-size:1.3rem;font-weight:800;margin:6px 0 14px}
+.mist li{margin-left:20px;margin-bottom:4px}
+.big{font-size:2.4rem;font-weight:800;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Vokabeltrainer Italienisch</h1><p>Abschnitte wählen · gemischt üben</p></header>
+
+<section id="setup">
+ <div class="box">
+  <div class="row"><b>Abschnitte</b>
+   <button class="btn" id="all">Alle</button><button class="btn" id="none">Keine</button><button class="btn" id="new3">Neueste 3</button></div>
+  <div class="grid" id="secs"></div>
+  <p class="hint" style="margin:12px 0 0">Abschnitt 1 enthält die zuletzt gelernten Vokabeln, der letzte die ältesten.</p>
+ </div>
+ <div class="box">
+  <div class="row"><label for="len"><b>Länge der Runde</b></label>
+   <select id="len"><option value="20">20 Vokabeln</option><option value="50">50 Vokabeln</option><option value="0">Alle ausgewählten</option></select></div>
+  <p id="count" class="hint"></p>
+  <button class="btn pri" id="start">Los geht’s</button>
+ </div>
+</section>
+
+<section id="play" hidden>
+ <div class="bar"><b id="pos"></b><div class="track"><div class="fill" id="fill"></div></div><b id="sc"></b></div>
+ <div class="box" id="card"></div>
+</section>
+
+<section id="done" hidden>
+ <div class="box"><div class="big" id="res"></div><p class="hint" style="text-align:center" id="resSub"></p>
+  <div id="mist"></div>
+  <div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri" id="again">Fehler wiederholen</button><button class="btn" id="back">Neue Auswahl</button></div></div>
+</section>
+</div>
+<script>
+const V=[["per piacere","bitte"],["tazza","Tasse"],["moneta","Münze (f), Wechselgeld, Währung (f), Kleingeld"],["francobollo","Briefmarke"],["dei","Götter, von den, der"],["delle","von den, der, mit den"],["cento","hundert"],["degli","von den, der"],["mille","tausend"],["dell'","die, von dem, der"],["dello","des, etwas"],["collezionare","sammeln, Sammlung, einsammeln"],["tante","viele"],["del","der, als der, des"],["della","von der, aus, von"],["bambola","Puppe"],["tanti","viel, viele, vielen"],["collezione","Sammlung (f), Kollektion (f)"],["marca","Marke (f), markiert"],["scrivania","Schreibtisch"],["grazie comunque","trotzdem danke"],["ultimamente","in letzter Zeit"],["vorrebbero","sie möchten"],["stare","sitzen, stehen, bleiben"],["gatta","Katze (f)"],["stanotte","heute Nacht"],["occupato","besetzt, beschäftigt, belegt"],["funzionare","funktionieren, fahren"],["ho sonno","ich bin müde"],["bere","trinken"],["qua vicino","hier in der Nähe"],["ho sete","ich habe Durst"],["qui vicino","hier in der Nähe"],["scusa","Entschuldigung"],["indiano","indisch"],["ho fame","ich habe Hunger"],["piccante","scharf, würzig"],["vorreste","ihr möchtet"],["passeggiata","Spaziergang"],["colazione","Frühstück"],["romantico","romantisch"],["venire","kommen"],["troppe","zu viele"],["gamba","Bein"],["inutile","unnötig, nutzlos, sinnlos"],["pettine","Kamm, Kämme"],["forbici","Schere"],["troppi","zu viele"],["prodotto","Produkt"],["utile","nützlich, praktisch"],["tagliare","schneiden, kürzen, mähen"],["shampoo","Shampoo"],["non puoi","du kannst nicht"],["capello","Haar"],["occhio","Auge"],["poca","wenig"],["mani","Hände"],["pelle","Leder, Haut"],["dentifricio","Zahnpasta"],["poco","wenig"],["crema","Creme"],["trucco","Schminke, Kosmetik, Make-up"],["ordinare","bestellen, ordnen"],["spazzolino","Zahnbürste"],["evviva","Hurra"],["non vi preoccupate","macht euch keine Sorgen"],["finire","beenden, fertigmachen, aufhören"],["tornare","zurückkommen, wiederkommen"],["tutto il giorno","den ganzen Tag"],["fuori","draußen"],["però","aber, jedoch"],["appuntamento","Date, Begegnung, Termin"],["diverso","anders, unterschiedlich"],["così","so"],["antipatico","unsympathisch"],["esco","ich gehe aus"],["raramente","selten"],["rock","Rock (Musik)"],["giusto","richtig, gerecht, korrekt"],["cattivo","schlecht, böse, gemein"],["uscire","ausgehen"],["concerto","Konzert"],["tutte","alle"],["in ritardo","spät"],["cameriera","Kellnerin"],["cantante","Sänger, Sängerin"],["possono","sie können, dürfen"],["portare","bringen, tragen, servieren"],["gruppo","Gruppe"],["canzone","Lied, Song"],["decorazione","Dekoration, Verzierung"],["frutta","Obst"],["potete","ihr könnt, ihr dürft"],["cameriere","Kellner, Ober"],["pesce","Fisch"],["antipasto","Vorspeise"],["possiamo","wir können"],["parente","Verwandter, Angehöriger"],["invitato","eingeladen"],["telefonare a","anrufen"],["scrivere","schreiben, komponieren"],["invitata","eingeladen (f)"],["qualcosa di","etwas"],["speciale","besonders, speziell"],["evento","Ereignis, Veranstaltung"],["organizzare","organisieren"],["invitare","einladen"],["ping-pong","Tischtennis"],["OK","okay"],["soprattutto","vor allem"],["cricket","Cricket"],["facile","einfach, leicht"],["non può","kann nicht"],["verrebbe","er/sie würde kommen"],["rugby","Rugby"],["difficile","schwierig, schwer"],["stare male","sich schlecht fühlen, krank sein"],["può","kann, könnte"],["anch'io","ich auch"],["bravo","gut"],["giocatore","Spieler"],["squadra","Mannschaft, Team"],["non posso","ich kann nicht"],["skateboard","Skateboard"],["partita","Spiel"],["correre","rennen, laufen"],["verremmo","wir würden kommen"],["ginnastica","Gymnastik"],["posso","ich kann, ich darf"],["scalare","erklimmen, klettern"],["piscina","Schwimmbecken, Schwimmbad"],["palla","Ball"],["pigiama","Schlafanzug, Pyjama"],["resto","Wechselgeld, Rest"],["profumo","Duft, Parfüm"],["oggetto","Gegenstand, Ding, Objekt"],["occhiali da sole","Sonnenbrille"],["vendere","verkaufen"],["gioiello","Schmuckstück, Juwel"],["quegli","jene, diese"],["indossare","tragen, anziehen"],["costume da bagno","Badeanzug, Badehose"],["pantaloncini","Shorts"],["quelle","jene, die"],["busta","Umschlag, Tüte"],["orribile","schrecklich, furchtbar"],["quei","jene"],["jeans","Jeans"],["vetrina","Schaufenster"],["affollato","überfüllt"],["carne di maiale","Schweinefleisch"],["verdura","Gemüse"],["vegetariano","Vegetarier, vegetarisch"],["uovo","Ei"],["quell'","jenen, jene"],["vino","Wein"],["ingrediente","Zutat"],["quello","jener, jenes"],["uova","Eier"],["limone","Zitrone"],["melone","Melone"],["quella","jene"],["aceto","Essig"],["fungo","Pilz"],["quel","jenem, jenes, jene"],["olio","Öl"],["insalata","Salat"],["cipolla","Zwiebel"],["pericoloso","gefährlich"],["fontana","Springbrunnen, Brunnen"],["ponte","Brücke"],["parcheggio","Parkplatz, parken"],["questo","dieses, dies"],["edificio","Gebäude"],["libreria","Bücherregal, Buchhandlung"],["fermata dell'autobus","Bushaltestelle"],["questi","diese"],["a che ora","um wie viel Uhr"],["chiuso","geschlossen"],["aprire","öffnen"],["questa","diese"],["strada","Straße"],["pizzeria","Pizzeria"],["aperto","geöffnet, offen"],["questo","dieses, dies"],["bosco","Wald"],["tranquillo","ruhig, still"],["animale","Tier"],["lavastoviglie","Geschirrspüler"],["bicchiere","Glas, Becher"],["cucchiaio","Löffel"],["coltello","Messer"],["pieno","voll"],["lavandino","Waschbecken, Spüle"],["balcone","Balkon"],["frigorifero","Kühlschrank"],["vuoto","leer"],["asciugare","abtrocknen, trocknen"],["lavatrice","Waschmaschine"],["scopa","Besen"],["forno","Ofen"],["pulire","putzen, reinigen, fegen"],["in corridoio","im Flur"],["piatto","Teller, Gericht"],["forchetta","Gabel"],["pranzo","Mittagessen"],["in soggiorno","im Wohnzimmer"],["mettere","legen, setzen, stellen, hinzufügen"],["riso","Reis"],["lavare","waschen, abwaschen"],["sapone","Seife"],["in cucina","in der Küche"],["cena","Abendessen"],["carta","Papier"],["classe","Klasse, Klassenzimmer"],["matita","Bleistift"],["domanda","Frage, Antrag"],["lavagna","Tafel"],["dodici","zwölf"],["ti piacciono","du magst (Plural), dir gefallen"],["dizionario","Wörterbuch"],["penna","Kugelschreiber, Stift"],["quaderno","Heft, Notizbuch"],["tutti","alle, jeder"],["tutte","alle"],["mi piacciono","ich mag (Plural), mir gefallen"],["leggere","lesen"],["fisica","Physik"],["ti piace","magst du, gefällt dir"],["esame","Prüfung"],["compito","Hausaufgabe, Aufgabe"],["materia","Fach, Thema"],["chimica","Chemie"],["mi piace","ich mag, mir gefällt"],["matematica","Mathematik"],["imparare","lernen"],["lezione","Stunde, Unterricht, Lektion"],["bagagli","Gepäck"],["noleggiare","mieten, ausleihen"],["turista","Tourist, Touristin"],["va","er/sie fährt, geht"],["formaggio","Käse"],["montagna","Berg, Gebirge"],["piovere","regnen"],["fa bel tempo","es ist schönes Wetter"],["lago","See"],["nevicare","schneien"],["vai","du gehst, du fährst"],["in agosto","im August"],["svizzero","Schweizer, schweizerisch"],["vanno","sie fahren, gehen"],["passaporto","Reisepass"],["in aprile","im April"],["figli","Kinder, Söhne"],["fratelli","Geschwister, Brüder"],["preferisce","er/sie bevorzugt, mag lieber"],["c'è il sole","die Sonne scheint"],["fanno","sie machen"],["dicembre","Dezember"],["pranzare","zu Mittag essen"],["fa caldo","es ist warm"],["facciamo","wir machen"],["fa freddo","es ist kalt"],["fate","ihr macht"],["di dove","woher"],["di dov'è","woher (er/sie), von, aus"],["nonni","Großeltern"],["siciliano","Sizilianer, sizilianisch"],["pub","Bar, Pub"],["un po' di","etwas, ein wenig"],["qualcosa","etwas"],["cenare","zu Abend essen"],["discoteca","Disco, Diskothek"],["fa","er/sie macht, vor"],["film","Film"],["durante","während"],["mostra","Ausstellung, Schau"],["fare shopping","einkaufen gehen"],["a volte","manchmal"],["fai","du machst"],["videogioco","Videospiel"],["fare karaoke","Karaoke machen"],["dipingere","malen, streichen"],["dopodomani","übermorgen"],["faccio","ich mache"],["hockey","Hockey"],["andare in bicicletta","Rad fahren"],["palestra","Fitnessstudio, Turnhalle"],["fine settimana","Wochenende"],["fare","tun, machen"],["fare giardinaggio","Gartenarbeit machen"],["fare sport","Sport machen"],["giovedì","Donnerstag"],["novembre","November"],["cliente","Kunde, Verbraucher"],["riunione","Meeting, Besprechung"],["mercoledì","Mittwoch"],["ottobre","Oktober"],["ricco","reich, üppig"],["prezzo","Preis, Tarif"],["in centro","Stadtzentrum"],["settembre","September"],["martedì","Dienstag"],["pochi","wenige"],["maggio","Mai"],["normalmente","normalerweise"],["agenzia di viaggi","Reisebüro"],["valigia","Koffer"],["febbraio","Februar"],["per affari","geschäftlich"],["prossimo","nächster"],["partire","abfahren, losfahren, abreisen"],["andiamo","wir gehen, gehen wir, fahren"],["subito","sofort"],["marito","Ehemann"],["fantasma","Geist, Gespenst"],["uomo","Mann"],["moglie","Ehefrau"],["grido","Schrei"],["donna","Frau"],["armadio","Schrank"],["spaventoso","gruselig, furchtbar, erschreckend"],["voce","Stimme"],["ho paura","ich habe Angst"],["stanza","Zimmer"],["di notte","nachts"],["dormire","schlafen"],["sentire","hören, fühlen, spüren"],["rumore","Geräusch"],["strano","komisch, seltsam, merkwürdig"],["non vedo l'ora di","ich kann es kaum erwarten"],["gennaio","Januar"],["nave","Schiff"],["luglio","Juli"],["preferiscono","sie bevorzugen, sie mögen lieber"],["ostello","Hostel"],["giugno","Juni"],["posto","Platz, Ort"],["portoghese","Portugiese, portugiesisch"],["viaggio","Reise"],["aereo","Flugzeug"],["biglietto","Ticket, Fahrkarte"],["marzo","März"],["vorresti","du möchtest"],["europeo","europäisch, Europäer"],["stasera","heute Abend"],["venerdì","Freitag"],["presto","früh"],["lunedì","Montag"],["all'una","um ein Uhr"],["chiudere","schließen, zumachen"],["undici","elf"],["treno","Zug"],["castello","Schloss"],["pomeriggio","Nachmittag"],["vicino alla","in der Nähe der"],["alle","um (Uhrzeit), bei, in"],["mattina","Morgen"],["puoi","du kannst, du darfst"],["vicino ai","nahe bei, in der Nähe von"],["prendere","nehmen, holen"],["vedere","sehen"],["invece","doch, vielmehr, aber"],["tenda","Vorhang, Zelt"],["lampada","Lampe"],["pavimento","Boden, Fußboden"],["abbastanza","ziemlich"],["fiore","Blume"],["porta","Tür"],["mobile","mobil, beweglich"],["vostre","eure"],["vostri","eure"],["peggiore","schlimmster, schlechtester"],["finestra","Fenster"],["nostre","unsere"],["migliore","bester, besser"],["pianta","Pflanze, Baum, Gewächs"],["tappeto","Teppich"],["nostri","unsere"],["comodo","bequem"],["divano","Sofa"],["camera","Raum, Zimmer"],["sotto","unter, unten, unterhalb"],["bracciale","Armband"],["letto","Bett"],["sedia","Stuhl"],["tavolo","Tisch"],["forse","vielleicht"],["sopra","auf, oberhalb, über"],["azzurro","azurblau, himmelblau"],["sue","seine, ihre"],["chiave","Schlüssel"],["grasso","fettig, fett"],["biondo","blond"],["magro","mager, dünn"],["suoi","seine, ihre"],["nipote","Neffe, Nichte, Enkel"],["moro","dunkelhaarig"],["basso","niedrig, klein"],["non trovo","ich finde nicht"],["devono","sie müssen"],["farina","Mehl"],["adorare","lieben, anbeten"],["arance","Orangen"],["tue","deine"],["arancia","Orange"],["deve","er/sie muss, soll"],["pigro","faul"],["tuoi","deine"],["sale","Salz"],["dovete","ihr müsst"],["dobbiamo","wir müssen"],["acqua","Wasser"],["cioccolato","Schokolade"],["mie","meine"],["supermercato","Supermarkt"],["zucchero","Zucker"],["latte","Milch"],["miei","meine"],["ha bisogno di","er/sie braucht"],["conoscono","sie kennen"],["finalmente","endlich"],["indirizzo","Adresse, Anschrift"],["metropolitana","U-Bahn"],["taxi","Taxi"],["conosce","er/sie kennt"],["scarico","leer, Abgas"],["andare","gehen, fahren"],["vado","ich gehe, ich fahre"],["prima","zuerst"],["dritto","geradeaus"],["a sinistra","nach links"],["autobus","Bus, Shuttle"],["vada","gehen (Höflichkeitsform)"],["conoscete","ihr kennt"],["a destra","nach rechts"],["macchina","Auto, Wagen, Maschine"],["scusate","entschuldigt"],["conoscere","kennenlernen, kennen"],["informazione","Information, Auskunft"],["arrivare","ankommen, kommen, gelangen"],["pop","Popmusik"],["attore","Schauspieler"],["attrice","Schauspielerin"],["sito","Website, Ort, Standort"],["domenica","Sonntag"],["come","wie"],["usare","benutzen, verwenden"],["sabato","Samstag"],["Francia","Frankreich"],["papà","Papa, Vater"],["famiglia","Familie"],["mamma","Mama"],["Spagna","Spanien"],["foto","Foto"],["applicazione","App, Anwendung, Bewerbung"],["elegante","elegant, schick"],["sposa","Braut, Ehefrau"],["contento","zufrieden, glücklich"],["sposo","Bräutigam"],["hanno","sie haben"],["nonna","Großmutter, Oma"],["nonno","Großvater, Opa"],["arrabbiato","sauer, wütend, verärgert"],["chi","wer"],["avete","ihr habt"],["zio","Onkel"],["zia","Tante"],["abbiamo","wir haben"],["padre","Vater"],["cugina","Cousine"],["cugino","Cousin"],["matrimonio","Ehe, Hochzeit"],["madre","Mutter"],["emozionato","aufgeregt"],["devi","du musst, du sollst"],["email","E-Mail"],["presentazione","Referat, Präsentation"],["inviare","verschicken, senden"],["devo","ich muss, ich soll"],["là","dort"],["preparare","vorbereiten, zubereiten"],["vostro","euer"],["vostra","eure"],["intelligente","aufgeweckt, klug"],["progetto","Projekt"],["documento","Dokument, Handout"],["capa","Chefin"],["alto","hoch"],["internazionale","international"],["collega","Kollege, Kollegin"],["nostro","unser"],["nostra","unsere"],["persona","Mensch, Person"],["capo","Chef"],["compagnia","Gesellschaft, Gruppe"],["già","schon"],["tablet","Tablet"],["vecchio","alt"],["ha","er/sie hat, haben Sie"],["cosa","was"],["collana","Halskette, Kette"],["quando","wann"],["sua","seine, ihre, Ihre"],["libro","Buch"],["sciarpa","Schal"],["regalare","schenken"],["portafoglio","Brieftasche, Geldbörse"],["bicicletta","Fahrrad"],["auguri","alles Gute"],["domani","morgen"],["suo","sein, ihr"],["dove","wo"],["festa","Fest, Feiertag, Party"],["compleanno","Geburtstag"],["coinquilina","Mitbewohnerin"],["animale domestico","Haustier"],["lingua","Sprache, Zunge"],["come ti chiami","wie heißt du"],["coinquilino","Mitbewohner"],["com'è","wie ist, wie sieht es aus"],["molte","viele"],["tua","deine"],["via","Straße, Weg"],["straniero","ausländisch, Ausländer"],["hai","du hast"],["molti","viele"],["tuo","dein"],["giardino","Garten"],["albero","Baum"],["qua","hier"],["sicuro","zuverlässig, sicher"],["paese","Land, Dorf"],["pulito","sauber, rein, gepflegt"],["quartiere","Viertel, Gegend"],["in contanti","bar"],["nove","neun"],["vogliono","sie wollen"],["perché","warum"],["con la carta di credito","mit der Kreditkarte"],["dollaro","Dollar"],["volete","ihr wollt, ihr möchtet"],["un'altra","eine andere"],["otto","acht"],["orologio","Uhr"],["cercare","suchen, versuchen"],["vuole","er/sie will, möchte"],["un altro","ein anderer"],["rotto","kaputt, defekt, zerbrochen"],["problema","Problem"],["sporco","schmutzig, verschmutzt"],["vogliamo","wir wollen"],["sette","sieben"],["borsa","Tasche, Handtasche"],["commessa","Verkäuferin"],["commesso","Verkäufer"],["occhiali","Brille"],["vuoi","du willst, du möchtest"],["computer","Computer"],["telefono","Telefon"],["cinque","fünf"],["in offerta","im Angebot"],["pagare","bezahlen"],["anello","Ring"],["quanto costano","wie viel kosten"],["quattro","vier"],["rosa","rosa, pink, Rose"],["cintura","Gürtel"],["dieci","zehn"],["costare","kosten"],["euro","Euro"],["viola","violett"],["quanto costa","wie viel kostet"],["gli","die"],["marrone","braun"],["calzino","Socke"],["voglio","ich will, ich möchte"],["pantaloni","Hose"],["guanto","Handschuh"],["arancione","orange"],["preferito","Lieblings-, bevorzugt"],["sinagoga","Synagoge"],["isola","Insel"],["un'","ein, eine"],["antico","antik, alt"],["ambasciata","Botschaft"],["statua","Statue"],["souvenir","Souvenir"],["zoo","Zoo"],["grigio","grau"],["comprare","kaufen"],["uno","ein, eins"],["stadio","Stadion"],["monumento","Denkmal"],["aeroporto","Flughafen"],["famoso","berühmt"],["gioco","Spiel"],["sera","Abend"],["importante","wichtig"],["guardare la televisione","fernsehen"],["fare yoga","Yoga machen"],["noioso","langweilig"],["pallavolo","Volleyball"],["preferiamo","wir bevorzugen, wir mögen lieber"],["odiare","hassen, verabscheuen"],["camminare","wandern, spazieren, laufen"],["preferisci","du ziehst vor, du magst lieber"],["golf","Golf"],["divertente","lustig, unterhaltsam"],["sportivo","sportlich"],["football americano","American Football"],["baseball","Baseball"],["preferisco","ich ziehe vor, ich mag lieber"],["hobby","Hobby"],["buonanotte","gute Nacht"],["troppo","zu, zu viel"],["stanno bene","es geht ihnen gut"],["debole","schwach"],["malato","krank"],["purtroppo","leider"],["un po'","ein bisschen"],["stressato","gestresst"],["come state","wie geht es euch"],["siete","ihr seid, Sie sind"],["gentile","nett, freundlich, taktvoll"],["non ti preoccupare","mach dir keine Sorgen"],["felice","glücklich"],["stanco","müde"],["pronto","fertig, bereit"],["come stai","wie geht's dir"],["sei","du bist"],["chiamare","rufen, nennen, anrufen"],["triste","traurig"],["sciare","Ski fahren"],["settimana","Woche"],["cucinare","kochen"],["disegnare","zeichnen, entwerfen"],["autunno","Herbst"],["tennis","Tennis"],["pallacanestro","Basketball"],["pescare","angeln, fischen"],["primavera","Frühling"],["interessante","interessant"],["australiano","Australier, australisch"],["calcio","Fußball"],["nuotare","schwimmen"],["giorno","Tag"],["pattinare","Schlittschuh laufen, Eislaufen"],["di","aus, von, mit"],["loro","sie, ihnen, ihre"],["americano","amerikanisch, Amerikaner"],["insieme","zusammen"],["sempre","immer"],["gatto","Katze, Kater"],["inverno","Winter"],["di solito","gewöhnlich"],["mese","Monat"],["mangiare","essen, füttern"],["estate","Sommer"],["ogni","jede, jeden, alle"],["visitare","besuchen, besichtigen"],["anno","Jahr"],["siamo","wir sind"],["amare","lieben"],["noi","wir"],["a","in, nach, zu, mit"],["viaggiare","reisen"],["a casa","zu Hause"],["giocare","spielen"],["libero","frei"],["adesso","jetzt"],["oggi","heute"],["impegnato","beschäftigt, verabredet, engagiert"],["tutti i giorni","jeden Tag"],["cuoco","Koch"],["fabbrica","Fabrik"],["cuoca","Köchin"],["dottoressa","Ärztin"],["bar","Bar, Lokal, Café"],["professoressa","Dozentin, Professorin"],["ospedale","Krankenhaus"],["dottore","Doktor, Arzt"],["ufficio","Büro"],["professore","Professor"],["biologia","Biologie"],["ragazze","Mädchen"],["storia","Geschichte"],["studentessa","Studentin"],["voi","ihr"],["ragazzi","Jungs"],["studente","Student, Schüler"],["parlare","sprechen, reden"],["studiare","studieren, lernen"],["spesso","oft"],["cantare","singen"],["ballare","tanzen"],["geografia","Erdkunde, Geografie"],["lavorare","arbeiten"],["insegnare","unterrichten, lehren, beibringen"],["come ti chiami","wie heißt du"],["giapponese","Japanisch"],["università","Universität"],["abitare","wohnen, leben"],["amica","Freundin"],["compagna di classe","Klassenkameradin"],["vicina","Nachbarin, nah"],["amico","Freund"],["compagno di classe","Klassenkamerad"],["pasta","Pasta"],["mia","meine, mein"],["birra","Bier"],["caldo","warm, heiß"],["mio","mein"],["cane","Hund"],["appartamento","Wohnung, Appartement"],["bagno","Badezimmer, Toilette"],["cibo","Essen"],["buon compleanno","alles Gute zum Geburtstag"],["per","zu, für, am"],["ciao","hallo"],["regalo","Geschenk"],["blu","blau"],["scontrino","Kassenzettel, Beleg"],["grande","groß"],["camicia","Bluse, Hemd"],["dove sono","wo sind"],["stivale","Stiefel"],["specchio","Spiegel"],["verde","grün"],["bello","schön"],["lo","den, ihn, das"],["molto","sehr"],["zaino","Rucksack"],["cappotto","Mantel"],["brutto","hässlich, schlecht"],["vestiti","Kleidung"],["entrata","Eingang"],["nuovo","neu"],["uscita","Ausgang"],["sta piovendo","es regnet"],["l'","die, der, das"],["ombrello","Schirm, Regenschirm"],["centro commerciale","Einkaufszentrum"],["impermeabile","wasserfest, Regenmantel"],["biscotto","Keks"],["torta","Kuchen, Torte"],["conto","Rechnung, Konto"],["dolce","süß"],["carne","Fleisch"],["freddo","kalt"],["pizza","Pizza"],["bibita","Getränk"],["pollo","Hähnchen"],["panino","Sandwich, Brötchen"],["fagiolo","Bohne"],["buono","gut, lecker"],["vorrei","ich möchte"],["le","die, sie"],["patata","Kartoffel"],["polpetta","Frikadelle"],["ecco","hier ist"],["i","die"],["sono","ich bin, sie sind"],["città","Stadt"],["centro","Zentrum, Mittelpunkt"],["piccolo","klein"],["ma","aber, sondern, jedoch"],["guarda","schau"],["casa","Haus"],["moderno","modern"],["palazzo","Wohngebäude, Palast"],["solo","nur, allein"],["male","schlecht"],["arabo","Arabisch"],["vicino","nah, Nachbar"],["mi dispiace","es tut mir leid"],["non","nicht"],["lontano","entfernt, fern"],["moschea","Moschee"],["posta","Post"],["aiuto","Hilfe"],["chiesa","Kirche"],["stazione","Bahnhof"],["prego","bitte"],["va bene","in Ordnung"],["giallo","gelb, Krimi"],["caro","teuer, lieb"],["giacca","Jacke"],["economico","günstig, preiswert"],["bianco","weiß"],["maglione","Pullover"],["dov'è","wo ist"],["scusi","Entschuldigen Sie"],["cassa","Kasse"],["camerino","Umkleidekabine"],["scarpa","Schuh"],["la","die"],["gonna","Rock"],["nero","schwarz"],["maglietta","T-Shirt, Oberteil"],["il","der"],["rosso","rot"],["carino","hübsch, süß, nett"],["cappello","Hut, Mütze"],["vestito","Kleid, Anzug"],["ci sono","es gibt, da sind"],["anche","auch"],["fragola","Erdbeere"],["mirtillo","Heidelbeere, Blaubeere"],["poi","dann"],["tre","drei"],["pera","Birne"],["carota","Karotte"],["ora","jetzt"],["due","zwei"],["pompelmo","Grapefruit"],["cetriolo","Gurke"],["certo","sicher"],["hai bisogno di","du brauchst"],["banana","Banane"],["mela","Apfel"],["ho bisogno di","ich brauche"],["mandarino","Mandarine"],["mercato","Markt"],["pomodoro","Tomate"],["arte","Kunst"],["studi","du studierst"],["musica","Musik"],["in","in, auf"],["tedesco","Deutsch"],["wow","wow"],["parli","du sprichst"],["spagnolo","Spanisch"],["inglese","Englisch"],["francese","Französisch"],["parlo","ich spreche"],["fantastico","fantastisch"],["cinese","chinesisch"],["italiano","Italienisch"],["studio","ich studiere, Studium"],["con","mit"],["panificio","Bäckerei"],["gelateria","Eisdiele"],["hotel","Hotel"],["ristorante","Restaurant"],["piazza","Platz"],["farmacia","Apotheke"],["negozio","Geschäft"],["museo","Museum"],["lì","dort, da"],["biblioteca","Bibliothek"],["banca","Bank"],["scuola","Schule"],["c'è","es gibt, da ist"],["qui","hier"],["teatro","Theater"],["parco","Park"],["lei","sie, Ihnen"],["seria","ernst"],["allegra","fröhlich"],["allora","also"],["simpatica","sympathisch"],["timida","schüchtern"],["lui","er"],["allegro","munter, fröhlich"],["serio","ernst"],["è","er/sie/es ist"],["simpatico","nett, sympathisch"],["timido","schüchtern"],["e tu","und du"],["ragazzo","Junge, Freund"],["ragazza","Mädchen, Freundin"],["una","eine"],["sorella","Schwester"],["figlia","Tochter"],["ho","ich habe"],["figlio","Sohn"],["fratello","Bruder"],["ah","ah"],["è di","gehört, ist aus"],["no","nein"],["sì","ja"],["tu","du"],["vero","nicht wahr"],["sei di","du bist aus"],["io","ich"],["buonasera","guten Abend"],["sono di","ich bin aus"],["bene","gut"],["a presto","bis bald"],["piacere","freut mich"],["come va","wie geht's"],["io sono","ich bin"],["buongiorno","guten Tag"],["perfetto","perfekt"],["arrivederci","auf Wiedersehen"],["e","und"],["gelato","Eis"],["grazie","danke"],["o","oder"],["cornetto","Hörnchen"],["cappuccino","Cappuccino"],["per favore","bitte"],["caffè","Kaffee"],["tè","Tee"],["un","ein"],["salve","hallo"]];
+const SZ=50,$=id=>document.getElementById(id);
+const nS=Math.ceil(V.length/SZ);
+let sel=new Set();
+try{const s=JSON.parse(localStorage.getItem('vt_sel')||'[]');s.forEach(x=>{if(x<nS)sel.add(x)})}catch(e){}
+function save(){try{localStorage.setItem('vt_sel',JSON.stringify([...sel]))}catch(e){}}
+function secRange(i){return[i*SZ,Math.min(V.length,(i+1)*SZ)-1]}
+function drawSecs(){
+ const g=$('secs');g.innerHTML='';
+ for(let i=0;i<nS;i++){const[a,b]=secRange(i);
+  const el=document.createElement('button');el.className='sec';el.setAttribute('aria-pressed',sel.has(i));
+  el.innerHTML='<b></b><span></span>';
+  el.firstChild.textContent='Abschnitt '+(i+1);
+  el.lastChild.textContent='Nr. '+(a+1)+'–'+(b+1)+' · '+V[a][0]+' … '+V[b][0];
+  el.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);save();drawSecs()};
+  g.appendChild(el)}
+ let n=0;sel.forEach(i=>{const[a,b]=secRange(i);n+=b-a+1});
+ $('count').textContent=n?n+' Vokabeln aus '+sel.size+' Abschnitt'+(sel.size>1?'en':'')+' ausgewählt.':'Wähle mindestens einen Abschnitt.';
+ $('start').disabled=!n}
+$('all').onclick=()=>{sel=new Set([...Array(nS).keys()]);save();drawSecs()};
+$('none').onclick=()=>{sel.clear();save();drawSecs()};
+$('new3').onclick=()=>{sel=new Set([0,1,2]);save();drawSecs()};
+
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\(.*?\)/g,'').replace(/[’`´]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+let pool=[],queue=[],total=0,done=0,right=0,miss=new Set(),cur=null;
+
+function start(idx){
+ pool=idx;let q=shuf(idx);const L=+$('len').value;if(L&&idx===undefined)q=q.slice(0,L);
+ queue=q.map(i=>({i,retry:false}));total=queue.length;done=0;right=0;miss=new Set();
+ show('play');next()}
+function show(id){['setup','play','done'].forEach(x=>$(x).hidden=x!==id);window.scrollTo(0,0)}
+$('start').onclick=()=>{const idx=[];sel.forEach(s=>{const[a,b]=secRange(s);for(let i=a;i<=b;i++)idx.push(i)});
+ const L=+$('len').value;let q=shuf(idx);if(L)q=q.slice(0,L);pool=idx;
+ queue=q.map(i=>({i,retry:false}));total=queue.length;done=0;right=0;miss=new Set();show('play');next()};
+$('back').onclick=()=>{show('setup');drawSecs()};
+$('again').onclick=()=>{const m=[...miss];if(!m.length){show('setup');return}
+ queue=shuf(m).map(i=>({i,retry:false}));total=queue.length;done=0;right=0;miss=new Set();show('play');next()};
+
+function next(){
+ $('pos').textContent=Math.min(done+1,total)+'/'+total;$('sc').textContent='✓ '+right;
+ $('fill').style.width=(done/total*100)+'%';
+ if(!queue.length){finish();return}
+ cur=queue.shift();const e=V[cur.i];
+ const dir=Math.random()<.5?0:1;const r=Math.random();
+ cur.mode=r<.3?'flip':r<.7?'mc':'type';cur.dir=dir;
+ cur.q=e[dir];cur.a=e[1-dir];
+ const c=$('card');c.innerHTML='';
+ const bd=document.createElement('div');bd.className='badge';
+ bd.textContent=(cur.mode==='flip'?'Karteikarte':cur.mode==='mc'?'Multiple Choice':'Eintippen')+' · '+(dir?'Deutsch → Italienisch':'Italienisch → Deutsch');
+ const q=document.createElement('div');q.className='q';q.textContent=cur.q;c.append(bd,q);
+ const body=document.createElement('div');c.appendChild(body);
+ ({flip,mc,type})[cur.mode](body)}
+
+function result(body,ok,msg){
+ if(cur.retry===false&&!cur.counted){cur.counted=true}
+ if(ok){if(!cur.retry){right++}}else{miss.add(cur.i);queue.push({i:cur.i,retry:true})}
+ if(!cur.retry)done++;
+ $('sc').textContent='✓ '+right;$('fill').style.width=(done/total*100)+'%';
+ const f=document.createElement('div');f.className='fb '+(ok?'ok':'no');
+ f.textContent=ok?'Richtig! ':'Leider falsch. ';
+ const s=document.createElement('b');s.textContent=ok&&!msg?'':cur.q+' = '+cur.a;f.appendChild(s);body.appendChild(f);
+ const n=document.createElement('button');n.className='btn pri';n.style.marginTop='14px';n.textContent='Weiter';n.onclick=next;body.appendChild(n);n.focus()}
+
+function flip(body){
+ const h=document.createElement('p');h.className='hint';h.textContent='Überlege kurz, dann dreh die Karte um.';
+ const b=document.createElement('button');b.className='btn pri';b.textContent='Umdrehen';
+ body.append(h,b);
+ b.onclick=()=>{body.innerHTML='';const a=document.createElement('div');a.className='ans';a.textContent=cur.a;
+  const r=document.createElement('div');r.className='row';
+  const y=document.createElement('button');y.className='btn pri';y.textContent='Gewusst ✓';
+  const n=document.createElement('button');n.className='btn';n.textContent='Nochmal ✗';
+  y.onclick=()=>{r.remove();result(body,true,true)};n.onclick=()=>{r.remove();result(body,false)};
+  r.append(y,n);body.append(a,r)}}
+
+function mc(body){
+ const src=pool.length>=8?pool:V.map((_,i)=>i);const d=1-cur.dir;
+ const wrong=new Set([cur.a]);const opts=[cur.a];let g=0;
+ for(const i of shuf(src)){if(opts.length>=4||g++>400)break;const t=V[i][d];if(!wrong.has(t)&&norm(t)!==norm(cur.a)){wrong.add(t);opts.push(t)}}
+ const w=document.createElement('div');w.className='opts';
+ shuf(opts).forEach(t=>{const o=document.createElement('button');o.className='opt';o.textContent=t;
+  o.onclick=()=>{const ok=t===cur.a;w.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.textContent===cur.a)x.classList.add('ok')});
+   if(!ok)o.classList.add('no');result(body,ok)};w.appendChild(o)});
+ body.appendChild(w)}
+
+function type(body){
+ const hint=document.createElement('p');hint.className='hint';hint.textContent=cur.dir?'Schreibe das italienische Wort (Akzente sind egal).':'Schreibe die deutsche Bedeutung (eine reicht).';
+ const i=document.createElement('input');i.type='text';i.autocomplete='off';i.autocapitalize='off';i.spellcheck=false;i.setAttribute('aria-label','Antwort');
+ const b=document.createElement('button');b.className='btn pri';b.textContent='Prüfen';
+ const r=document.createElement('div');r.className='row';r.append(i,b);body.append(hint,r);i.focus();
+ const check=()=>{const v=norm(i.value);if(!v)return;
+  const alts=cur.dir?[cur.a]:cur.a.split(',').concat([cur.a]);
+  const ok=alts.some(a=>norm(a)===v);i.disabled=true;b.remove();i.classList.add(ok?'ok':'no');result(body,ok)};
+ b.onclick=check;i.onkeydown=e=>{if(e.key==='Enter')check()}}
+
+function finish(){
+ show('done');const p=Math.round(right/total*100);
+ $('res').textContent=right+' von '+total+' richtig';
+ $('resSub').textContent=p+' % beim ersten Versuch. Falsche Karten kamen in der Runde noch einmal dran.';
+ const m=$('mist');m.innerHTML='';
+ if(miss.size){const h=document.createElement('b');h.textContent='Zum Wiederholen:';const u=document.createElement('ul');u.className='mist';
+  miss.forEach(i=>{const l=document.createElement('li');l.textContent=V[i][0]+' = '+V[i][1];u.appendChild(l)});m.append(h,u);$('again').hidden=false}
+ else{m.textContent='Keine Fehler – stark!';$('again').hidden=true}}
+drawSecs();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline-Cache konnte nicht aktiviert werden:', err));
+  });
+}
+</script>
+</body>
+</html>

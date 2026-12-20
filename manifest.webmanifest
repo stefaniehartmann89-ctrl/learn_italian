@@ -1,0 +1,11 @@
+{
+  "name": "Vokabeltrainer Italienisch",
+  "short_name": "Vokabeltrainer",
+  "lang": "de",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5fb",
+  "theme_color": "#1d5fd1",
+  "description": "Italienische Vokabeln offline üben"
+}
